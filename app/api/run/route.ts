@@ -4,26 +4,32 @@ import { NextResponse } from "next/server";
 import type { OnboardingConfig } from "@/lib/types";
 
 export async function POST(request: Request) {
-  const { institutions, config } = (await request.json()) as {
-    institutions: string[];
+  const { config } = (await request.json()) as {
     config: OnboardingConfig;
   };
 
-  if (!institutions || !Array.isArray(institutions) || institutions.length === 0) {
-    return NextResponse.json(
-      { error: "Se requiere al menos una institución" },
-      { status: 400 }
-    );
-  }
-
   if (!config || !config.positions || config.positions.length === 0) {
     return NextResponse.json(
-      { error: "Se requiere configuración válida" },
+      { error: "Valid configuration with at least one position is required" },
       { status: 400 }
     );
   }
 
-  const run = await start(runLeadHunterAgent, [institutions, config]);
+  if (!config.countries || config.countries.length === 0) {
+    return NextResponse.json(
+      { error: "At least one country is required" },
+      { status: 400 }
+    );
+  }
+
+  if (!config.institutionTypes || config.institutionTypes.length === 0) {
+    return NextResponse.json(
+      { error: "At least one institution type is required" },
+      { status: 400 }
+    );
+  }
+
+  const run = await start(runLeadHunterAgent, [config]);
 
   return NextResponse.json({
     message: "LeadHunter EDU agent started",

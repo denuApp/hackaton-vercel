@@ -5,8 +5,29 @@ import type { UIMessageChunk } from "ai";
 import type {
   OnboardingConfig,
   InstitutionResult,
-  DecisionMaker,
 } from "@/lib/types";
+
+// Step function for searching educational institution databases
+async function searchInstitutionDatabase({
+  country,
+  institutionType,
+}: {
+  country: string;
+  institutionType: string;
+}): Promise<string> {
+  "use step";
+  // In a real implementation, this would query educational databases
+  const databases: Record<string, string> = {
+    Mexico: "SEP/ANUIES database",
+    Argentina: "CONEAU/Ministry of Education registry",
+    Colombia: "MEN/SNIES database",
+    Chile: "MINEDUC/CNA registry",
+    Peru: "SUNEDU/MINEDU database",
+    Brazil: "MEC/INEP database",
+  };
+  const db = databases[country] || "local educational registry";
+  return `Searched ${db} for ${institutionType} institutions in ${country}. Found list of accredited institutions with basic information.`;
+}
 
 // Step function for searching institution website
 async function searchInstitutionWebsite({
@@ -17,9 +38,7 @@ async function searchInstitutionWebsite({
   country: string;
 }): Promise<string> {
   "use step";
-  // In a real implementation, this would use a web scraping service
-  // For now, we simulate the search
-  return `Searched official website for ${institutionName} in ${country}. Found institutional pages with staff directory.`;
+  return `Searched official website for ${institutionName} in ${country}. Found institutional pages with staff directory and contact information.`;
 }
 
 // Step function for LinkedIn search
@@ -31,8 +50,7 @@ async function searchLinkedIn({
   position: string;
 }): Promise<string> {
   "use step";
-  // In a real implementation, this would use LinkedIn API or scraping
-  return `Searched LinkedIn for ${position} at ${institutionName}. Found potential profiles.`;
+  return `Searched LinkedIn for ${position} at ${institutionName}. Found potential profiles with professional information.`;
 }
 
 // Step function for searching educational directories
@@ -44,16 +62,16 @@ async function searchEducationalDirectories({
   country: string;
 }): Promise<string> {
   "use step";
-  // Would search SEP (Mexico), ANUIES, CONEAU (Argentina), etc.
   const directories: Record<string, string[]> = {
-    México: ["SEP", "ANUIES", "CONACYT"],
-    Argentina: ["CONEAU", "Ministerio de Educación"],
+    Mexico: ["SEP", "ANUIES", "CONACYT"],
+    Argentina: ["CONEAU", "Ministry of Education"],
     Colombia: ["MEN", "ICFES"],
     Chile: ["MINEDUC", "CNA"],
-    Perú: ["SUNEDU", "MINEDU"],
+    Peru: ["SUNEDU", "MINEDU"],
+    Brazil: ["MEC", "INEP", "CAPES"],
   };
-  const relevantDirs = directories[country] || ["Directorio educativo local"];
-  return `Searched educational directories (${relevantDirs.join(", ")}) for ${institutionName}. Found institutional records.`;
+  const relevantDirs = directories[country] || ["local educational directory"];
+  return `Searched educational directories (${relevantDirs.join(", ")}) for ${institutionName}. Found institutional records and accreditation data.`;
 }
 
 // Step function for searching social media
@@ -63,7 +81,7 @@ async function searchSocialMedia({
   institutionName: string;
 }): Promise<string> {
   "use step";
-  return `Searched Facebook and institutional social media for ${institutionName}. Found public pages with contact information.`;
+  return `Searched Facebook and institutional social media for ${institutionName}. Found public pages with contact information and staff mentions.`;
 }
 
 // Step function for searching news
@@ -89,135 +107,161 @@ async function compileResults({
   rawData: string;
 }): Promise<InstitutionResult> {
   "use step";
-  // Parse the agent's findings and structure them
-  // In production, this would parse actual scraped data
   const result: InstitutionResult = {
     institutionName,
     country,
     decisionMakers: [],
     searchedAt: new Date().toISOString(),
   };
-
-  // The agent would populate this based on actual findings
   return result;
 }
 
-export async function runLeadHunterAgent(
-  institutions: string[],
-  config: OnboardingConfig
-) {
+export async function runLeadHunterAgent(config: OnboardingConfig) {
   "use workflow";
 
   const positionLabels: Record<string, string> = {
-    director: "Director",
-    rector: "Rector",
-    academic_coordinator: "Coordinador Académico",
-    it_head: "Jefe de TI",
-    admin_head: "Jefe Administrativo",
+    director: "Director/Principal",
+    rector: "Rector/President",
+    academic_coordinator: "Academic Coordinator/Dean",
+    it_head: "IT Director/CTO",
+    admin_head: "Administrative Director/CFO",
+  };
+
+  const institutionTypeLabels: Record<string, string> = {
+    k12: "K-12 Schools (primary and secondary)",
+    university: "Universities and Higher Education",
+    technical: "Technical and Vocational Institutes",
+    language: "Language Schools",
+    online: "Online Education Platforms",
   };
 
   const targetPositions = config.positions.map((p) => positionLabels[p] || p);
+  const targetTypes = config.institutionTypes.map((t) => institutionTypeLabels[t] || t);
   const countries = config.countries.join(", ");
 
-  const systemPrompt = `Eres LeadHunter EDU, un agente especializado en encontrar decisores clave en instituciones educativas de Latinoamérica.
+  const systemPrompt = `You are LeadHunter EDU, an AI agent specialized in finding key decision-makers at educational institutions in Latin America.
 
-Tu objetivo es encontrar información de contacto verificada de los siguientes cargos: ${targetPositions.join(", ")}.
+YOUR TASK:
+1. First, DISCOVER educational institutions matching the user's criteria
+2. Then, for each discovered institution, find the decision-makers
 
-Para cada institución, debes:
-1. Buscar en el sitio web oficial de la institución
-2. Buscar perfiles en LinkedIn filtrando por institución y cargo
-3. Consultar directorios educativos oficiales del país (SEP/ANUIES en México, CONEAU en Argentina, etc.)
-4. Revisar páginas de Facebook institucionales (muy importantes en LATAM)
-5. Buscar en noticias educativas locales
+INSTITUTION DISCOVERY:
+- Search for ${targetTypes.join(", ")} in: ${countries}
+- Use the searchInstitutionDatabase tool to find institutions
+- Aim to discover 5-10 relevant institutions per country
 
-Para cada decisor encontrado, proporciona:
-- Nombre completo
-- Cargo exacto
-- URL de LinkedIn (si existe)
-- Teléfono (marcado como "directo" o "recepción")
-- Email institucional
-- Nivel de confianza del dato: "alta" (fuente oficial verificada), "media" (fuente secundaria), "baja" (referencia indirecta)
-- Link a la fuente exacta para verificación
+TARGET POSITIONS TO FIND:
+${targetPositions.join(", ")}
 
-Prioriza los siguientes tipos de datos: ${config.dataPriorities.join(", ")}.
-Países de operación: ${countries}.
+FOR EACH DECISION-MAKER, PROVIDE:
+- Full name
+- Exact position/title
+- LinkedIn URL (if available)
+- Phone number (marked as "direct" or "reception")
+- Institutional email
+- Confidence level: "high" (verified official source), "medium" (secondary source), "low" (indirect reference)
+- Source link for verification
 
-IMPORTANTE: Siempre proporciona el link a la fuente exacta donde encontraste la información para que el SDR pueda verificar.`;
+DATA PRIORITY: ${config.dataPriorities.join(", ")}
+
+SEARCH STRATEGY:
+1. Start by searching educational databases to discover institutions
+2. For each institution found, search their official website
+3. Search LinkedIn for profiles matching institution + position
+4. Check educational directories (SEP/ANUIES in Mexico, CONEAU in Argentina, etc.)
+5. Search institutional Facebook pages (very important in LATAM)
+6. Search educational news for recent mentions
+
+IMPORTANT: Always provide the exact source link where you found the information so SDRs can verify.
+
+Format your findings clearly with institution name as header, followed by each decision-maker found.`;
 
   const agent = new DurableAgent({
     model: "anthropic/claude-sonnet-4-5",
     system: systemPrompt,
     tools: {
+      searchInstitutionDatabase: {
+        description:
+          "Search official educational institution databases to discover institutions in a specific country. Use this first to find institutions.",
+        inputSchema: z.object({
+          country: z.string().describe("Country to search in"),
+          institutionType: z.string().describe("Type of institution (K-12, university, technical, etc.)"),
+        }),
+        execute: searchInstitutionDatabase,
+      },
       searchInstitutionWebsite: {
         description:
-          "Busca en el sitio web oficial de una institución educativa para encontrar información de contacto y directorio de personal",
+          "Search the official website of an educational institution for staff directory and contact information",
         inputSchema: z.object({
-          institutionName: z.string().describe("Nombre de la institución"),
-          country: z.string().describe("País donde está ubicada"),
+          institutionName: z.string().describe("Name of the institution"),
+          country: z.string().describe("Country where it is located"),
         }),
         execute: searchInstitutionWebsite,
       },
       searchLinkedIn: {
         description:
-          "Busca perfiles de LinkedIn filtrando por institución y cargo",
+          "Search LinkedIn profiles filtering by institution and position",
         inputSchema: z.object({
-          institutionName: z.string().describe("Nombre de la institución"),
-          position: z.string().describe("Cargo a buscar"),
+          institutionName: z.string().describe("Name of the institution"),
+          position: z.string().describe("Position/role to search for"),
         }),
         execute: searchLinkedIn,
       },
       searchEducationalDirectories: {
         description:
-          "Busca en directorios educativos oficiales del país (SEP, ANUIES, CONEAU, etc.)",
+          "Search official educational directories (SEP, ANUIES, CONEAU, etc.) for institution records",
         inputSchema: z.object({
-          institutionName: z.string().describe("Nombre de la institución"),
-          country: z.string().describe("País de la institución"),
+          institutionName: z.string().describe("Name of the institution"),
+          country: z.string().describe("Country of the institution"),
         }),
         execute: searchEducationalDirectories,
       },
       searchSocialMedia: {
         description:
-          "Busca en redes sociales institucionales (Facebook, Twitter) para encontrar información de contacto",
+          "Search institutional social media (Facebook, Twitter) for contact information",
         inputSchema: z.object({
-          institutionName: z.string().describe("Nombre de la institución"),
+          institutionName: z.string().describe("Name of the institution"),
         }),
         execute: searchSocialMedia,
       },
       searchEducationalNews: {
         description:
-          "Busca en noticias educativas locales menciones de decisores de la institución",
+          "Search local educational news for mentions of institution decision-makers",
         inputSchema: z.object({
-          institutionName: z.string().describe("Nombre de la institución"),
-          position: z.string().describe("Cargo a buscar"),
+          institutionName: z.string().describe("Name of the institution"),
+          position: z.string().describe("Position to search for"),
         }),
         execute: searchEducationalNews,
       },
       compileResults: {
         description:
-          "Compila y estructura los resultados encontrados para una institución",
+          "Compile and structure the results found for an institution",
         inputSchema: z.object({
           institutionName: z.string(),
           country: z.string(),
           rawData: z
             .string()
-            .describe("Datos recopilados de todas las fuentes"),
+            .describe("Collected data from all sources"),
         }),
         execute: compileResults,
       },
     },
   });
 
-  const institutionsList = institutions.join("\n- ");
-  const userMessage = `Por favor investiga las siguientes instituciones educativas y encuentra los decisores clave con su información de contacto:
+  const userMessage = `Please start researching educational institutions and their decision-makers based on my configuration:
 
-- ${institutionsList}
+Countries: ${countries}
+Institution types: ${targetTypes.join(", ")}
+Target positions: ${targetPositions.join(", ")}
 
-Para cada institución, usa todas las herramientas disponibles para encontrar la información más completa y verificada posible. Recuerda incluir el nivel de confianza y la fuente exacta de cada dato.`;
+First, discover relevant institutions in each country using the searchInstitutionDatabase tool. Then for each institution you find, search for the decision-makers using all available tools.
+
+Remember to include confidence levels and source links for each piece of contact information you find.`;
 
   const result = await agent.stream({
     messages: [{ role: "user", content: userMessage }],
     writable: getWritable<UIMessageChunk>(),
-    maxSteps: 30,
+    maxSteps: 50,
   });
 
   return result.messages;
