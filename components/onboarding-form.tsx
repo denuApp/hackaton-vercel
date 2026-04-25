@@ -51,7 +51,6 @@ export function OnboardingForm({ onComplete }: OnboardingFormProps) {
     item: T,
     setter: (arr: T[]) => void
   ) => {
-    console.log("[v0] toggleArrayItem called", { item, currentArray: array });
     if (array.includes(item)) {
       setter(array.filter((i) => i !== item));
     } else {
@@ -75,7 +74,6 @@ export function OnboardingForm({ onComplete }: OnboardingFormProps) {
   };
 
   const handleNext = () => {
-    console.log("[v0] handleNext called", { step, canProceed: canProceed(), config });
     if (step < 4) {
       setStep(step + 1);
     } else {
@@ -103,6 +101,7 @@ export function OnboardingForm({ onComplete }: OnboardingFormProps) {
                 ][]
               ).map(([key, label]) => (
                 <button
+                  type="button"
                   key={key}
                   onClick={() =>
                     toggleArrayItem(config.institutionTypes, key, (arr) =>
@@ -137,6 +136,7 @@ export function OnboardingForm({ onComplete }: OnboardingFormProps) {
                 Object.entries(POSITION_LABELS) as [PositionType, string][]
               ).map(([key, label]) => (
                 <button
+                  type="button"
                   key={key}
                   onClick={() =>
                     toggleArrayItem(config.positions, key, (arr) =>
@@ -169,6 +169,7 @@ export function OnboardingForm({ onComplete }: OnboardingFormProps) {
             <div className="grid grid-cols-2 gap-2 max-h-64 overflow-y-auto">
               {COUNTRIES.map((country) => (
                 <button
+                  type="button"
                   key={country}
                   onClick={() =>
                     toggleArrayItem(config.countries, country, (arr) =>
@@ -203,6 +204,7 @@ export function OnboardingForm({ onComplete }: OnboardingFormProps) {
                 Object.entries(DATA_PRIORITY_LABELS) as [DataPriority, string][]
               ).map(([key, label]) => (
                 <button
+                  type="button"
                   key={key}
                   onClick={() =>
                     toggleArrayItem(config.dataPriorities, key, (arr) =>
@@ -252,6 +254,7 @@ export function OnboardingForm({ onComplete }: OnboardingFormProps) {
       <div className="mt-8 flex gap-3">
         {step > 1 && (
           <button
+            type="button"
             onClick={() => setStep(step - 1)}
             className="flex-1 rounded-full border border-zinc-300 px-5 py-3 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-600 dark:text-zinc-300 dark:hover:bg-zinc-800"
           >
@@ -259,6 +262,7 @@ export function OnboardingForm({ onComplete }: OnboardingFormProps) {
           </button>
         )}
         <button
+          type="button"
           onClick={handleNext}
           disabled={!canProceed()}
           className="flex-1 flex items-center justify-center gap-2 rounded-full bg-emerald-600 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
