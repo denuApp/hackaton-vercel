@@ -87,7 +87,7 @@ export default function Home() {
   };
 
   return (
-    <div className="flex flex-col flex-1 items-center bg-zinc-50 font-sans dark:bg-zinc-950">
+    <div className="min-h-screen flex flex-col bg-zinc-50 font-sans dark:bg-zinc-950">
       <header className="w-full border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
         <div className="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -125,7 +125,7 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="flex flex-1 w-full max-w-4xl flex-col items-center justify-center gap-8 py-12 px-6">
+      <main className="flex-1 w-full max-w-4xl mx-auto flex flex-col items-center justify-center gap-8 py-12 px-6">
         {state === "onboarding" && (
           <div className="w-full">
             <div className="text-center mb-8">

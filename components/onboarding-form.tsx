@@ -51,6 +51,7 @@ export function OnboardingForm({ onComplete }: OnboardingFormProps) {
     item: T,
     setter: (arr: T[]) => void
   ) => {
+    console.log("[v0] toggleArrayItem called", { item, currentArray: array });
     if (array.includes(item)) {
       setter(array.filter((i) => i !== item));
     } else {
@@ -74,6 +75,7 @@ export function OnboardingForm({ onComplete }: OnboardingFormProps) {
   };
 
   const handleNext = () => {
+    console.log("[v0] handleNext called", { step, canProceed: canProceed(), config });
     if (step < 4) {
       setStep(step + 1);
     } else {
