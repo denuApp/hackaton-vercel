@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "LeadHunter EDU - Encuentra decisores en instituciones educativas",
+  title: "LeadHunter EDU - Find decision-makers at educational institutions",
   description:
-    "Un agente que recibe una lista de instituciones educativas y devuelve los decisores clave con su información de contacto verificada.",
+    "An AI agent that takes a list of educational institutions and returns key decision-makers with verified contact information.",
 };
 
 export const viewport: Viewport = {
@@ -32,7 +32,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="es"
+      lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased bg-background`}
     >
       <body className="min-h-full flex flex-col">{children}</body>

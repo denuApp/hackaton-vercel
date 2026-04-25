@@ -22,23 +22,23 @@ interface ResultsDisplayProps {
   streamContent: string;
 }
 
-// Mock parsed results for display (in production, this would parse the agent's output)
-interface ParsedResult {
-  institution: string;
-  decisionMakers: DecisionMaker[];
-}
-
 function ConfidenceBadge({ level }: { level: ConfidenceLevel }) {
+  const labels: Record<ConfidenceLevel, string> = {
+    high: "High confidence",
+    medium: "Medium confidence",
+    low: "Low confidence",
+  };
+
   return (
     <span
       className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${CONFIDENCE_COLORS[level]}`}
     >
-      {level === "alta" ? (
+      {level === "high" ? (
         <CheckCircle2 className="h-3 w-3" />
       ) : (
         <AlertCircle className="h-3 w-3" />
       )}
-      Confianza {level}
+      {labels[level]}
     </span>
   );
 }
@@ -67,7 +67,7 @@ function DecisionMakerCard({ dm }: { dm: DecisionMaker }) {
                 className="flex items-center gap-2 text-sm text-blue-600 hover:underline dark:text-blue-400"
               >
                 <Link2 className="h-4 w-4" />
-                Ver perfil de LinkedIn
+                View LinkedIn Profile
               </a>
             )}
 
@@ -128,7 +128,7 @@ export function ResultsDisplay({
     <div className="w-full max-w-4xl mx-auto space-y-6">
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-medium text-zinc-800 dark:text-zinc-200">
-          Resultados de la búsqueda
+          Search Results
         </h2>
         {runId && (
           <div className="text-xs text-zinc-400">
@@ -142,12 +142,12 @@ export function ResultsDisplay({
           <div className="flex items-center gap-2 mb-3">
             <div className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
             <span className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
-              Agente trabajando...
+              Agent working...
             </span>
           </div>
           <div className="prose prose-sm dark:prose-invert max-w-none">
             <pre className="whitespace-pre-wrap text-sm text-zinc-600 dark:text-zinc-400 font-sans">
-              {streamContent || "Iniciando búsqueda de decisores..."}
+              {streamContent || "Starting decision-maker search..."}
             </pre>
           </div>
         </div>
@@ -159,14 +159,14 @@ export function ResultsDisplay({
             <div className="flex items-center gap-2">
               <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
               <span className="font-medium text-emerald-700 dark:text-emerald-300">
-                Búsqueda completada
+                Search completed
               </span>
             </div>
           </div>
 
           <div className="rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-700 dark:bg-zinc-800">
             <h3 className="text-sm font-medium text-zinc-600 dark:text-zinc-400 mb-3">
-              Respuesta del agente
+              Agent Response
             </h3>
             <div className="prose prose-sm dark:prose-invert max-w-none">
               <pre className="whitespace-pre-wrap text-sm text-zinc-700 dark:text-zinc-300 font-sans leading-relaxed">

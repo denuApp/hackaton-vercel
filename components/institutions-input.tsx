@@ -44,11 +44,11 @@ export function InstitutionsInput({
     <div className="w-full max-w-2xl mx-auto space-y-6">
       <div>
         <h2 className="text-lg font-medium text-zinc-800 dark:text-zinc-200 mb-2">
-          Instituciones a investigar
+          Institutions to Research
         </h2>
         <p className="text-sm text-zinc-500 dark:text-zinc-400">
-          Agrega las instituciones educativas que deseas investigar. El agente
-          buscará los decisores clave de cada una.
+          Add the educational institutions you want to research. The agent will
+          find key decision-makers at each one.
         </p>
       </div>
 
@@ -60,7 +60,7 @@ export function InstitutionsInput({
             value={currentInput}
             onChange={(e) => setCurrentInput(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Ej: Universidad de Buenos Aires, ITESM Campus Monterrey..."
+            placeholder="e.g., University of Buenos Aires, ITESM Monterrey..."
             className="w-full rounded-lg border border-zinc-300 bg-white pl-10 pr-4 py-3 text-sm text-zinc-800 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-200"
             disabled={loading}
           />
@@ -77,7 +77,7 @@ export function InstitutionsInput({
       {institutions.length > 0 && (
         <div className="space-y-2">
           <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
-            Lista de instituciones ({institutions.length})
+            Institution List ({institutions.length})
           </p>
           <div className="flex flex-wrap gap-2">
             {institutions.map((institution, index) => (
@@ -107,12 +107,12 @@ export function InstitutionsInput({
         {loading ? (
           <>
             <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-            Buscando decisores...
+            Finding decision-makers...
           </>
         ) : (
           <>
             <Play className="h-4 w-4" />
-            Iniciar búsqueda
+            Start Search
           </>
         )}
       </button>

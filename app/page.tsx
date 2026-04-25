@@ -43,12 +43,12 @@ export default function Home() {
       const json = await res.json();
 
       if (!res.ok) {
-        throw new Error(json.error ?? "Error al iniciar la búsqueda");
+        throw new Error(json.error ?? "Failed to start search");
       }
 
       setRunId(json.runId);
       setStreamContent(
-        `Workflow iniciado correctamente.\n\nRun ID: ${json.runId}\n\nEl agente está buscando decisores en:\n${institutions.map((i) => `• ${i}`).join("\n")}\n\nPosiciones objetivo: ${config.positions.join(", ")}\nPaíses: ${config.countries.join(", ")}\n\nPuedes inspeccionar el progreso con:\nnpx workflow web ${json.runId}`
+        `Workflow started successfully.\n\nRun ID: ${json.runId}\n\nThe agent is searching for decision-makers at:\n${institutions.map((i) => `• ${i}`).join("\n")}\n\nTarget positions: ${config.positions.join(", ")}\nCountries: ${config.countries.join(", ")}\n\nYou can inspect the progress with:\nnpx workflow web ${json.runId}`
       );
       setStreaming(false);
     } catch (err) {
@@ -84,7 +84,7 @@ export default function Home() {
                 LeadHunter EDU
               </h1>
               <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                Encuentra decisores en instituciones educativas
+                Find decision-makers at educational institutions
               </p>
             </div>
           </div>
@@ -96,14 +96,14 @@ export default function Home() {
                 className="flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800"
               >
                 <Settings className="h-4 w-4" />
-                Configuración
+                Settings
               </button>
               <button
                 onClick={handleReset}
                 className="flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800"
               >
                 <RotateCcw className="h-4 w-4" />
-                Reiniciar
+                Reset
               </button>
             </div>
           )}
@@ -115,11 +115,11 @@ export default function Home() {
           <div className="w-full">
             <div className="text-center mb-8">
               <h2 className="text-2xl font-semibold text-zinc-800 dark:text-zinc-100 mb-2">
-                Configura tu búsqueda
+                Configure Your Search
               </h2>
               <p className="text-zinc-500 dark:text-zinc-400 max-w-md mx-auto text-balance">
-                Personaliza qué tipo de decisores y datos quieres encontrar en
-                instituciones educativas de Latinoamérica
+                Customize what type of decision-makers and data you want to find
+                at educational institutions in Latin America
               </p>
             </div>
             <OnboardingForm onComplete={handleOnboardingComplete} />
@@ -130,11 +130,11 @@ export default function Home() {
           <div className="w-full">
             <div className="text-center mb-8">
               <h2 className="text-2xl font-semibold text-zinc-800 dark:text-zinc-100 mb-2">
-                Agrega instituciones
+                Add Institutions
               </h2>
               <p className="text-zinc-500 dark:text-zinc-400 max-w-md mx-auto text-balance">
-                Ingresa los nombres de las instituciones educativas que deseas
-                investigar
+                Enter the names of the educational institutions you want to
+                research
               </p>
             </div>
             <InstitutionsInput onSubmit={handleSearch} loading={loading} />
@@ -142,23 +142,23 @@ export default function Home() {
             {config && (
               <div className="mt-8 p-4 rounded-lg bg-zinc-100 dark:bg-zinc-800">
                 <h3 className="text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">
-                  Configuración actual
+                  Current Configuration
                 </h3>
                 <div className="grid grid-cols-2 gap-4 text-sm text-zinc-600 dark:text-zinc-400">
                   <div>
-                    <span className="font-medium">Posiciones:</span>{" "}
+                    <span className="font-medium">Positions:</span>{" "}
                     {config.positions.join(", ")}
                   </div>
                   <div>
-                    <span className="font-medium">Países:</span>{" "}
+                    <span className="font-medium">Countries:</span>{" "}
                     {config.countries.join(", ")}
                   </div>
                   <div>
-                    <span className="font-medium">Datos:</span>{" "}
+                    <span className="font-medium">Data:</span>{" "}
                     {config.dataPriorities.join(", ")}
                   </div>
                   <div>
-                    <span className="font-medium">Tipos:</span>{" "}
+                    <span className="font-medium">Types:</span>{" "}
                     {config.institutionTypes.join(", ")}
                   </div>
                 </div>
@@ -187,7 +187,7 @@ export default function Home() {
                 onClick={() => setState("input")}
                 className="rounded-full border border-zinc-300 px-6 py-2 text-sm text-zinc-600 hover:bg-zinc-100 dark:border-zinc-600 dark:text-zinc-400 dark:hover:bg-zinc-800"
               >
-                Nueva búsqueda
+                New Search
               </button>
             </div>
           </div>
@@ -196,8 +196,8 @@ export default function Home() {
 
       <footer className="w-full border-t border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
         <div className="max-w-4xl mx-auto px-6 py-4 text-center text-xs text-zinc-500 dark:text-zinc-400">
-          LeadHunter EDU - Agente durable para encontrar decisores en
-          instituciones educativas
+          LeadHunter EDU - Durable agent for finding decision-makers at
+          educational institutions
         </div>
       </footer>
     </div>

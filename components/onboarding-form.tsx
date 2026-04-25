@@ -17,24 +17,24 @@ interface OnboardingFormProps {
 }
 
 const COUNTRIES = [
-  "México",
+  "Mexico",
   "Argentina",
   "Colombia",
   "Chile",
-  "Perú",
+  "Peru",
   "Ecuador",
   "Venezuela",
   "Uruguay",
   "Paraguay",
   "Bolivia",
   "Costa Rica",
-  "Panamá",
+  "Panama",
   "Guatemala",
   "Honduras",
   "El Salvador",
   "Nicaragua",
-  "República Dominicana",
-  "España",
+  "Dominican Republic",
+  "Spain",
 ];
 
 export function OnboardingForm({ onComplete }: OnboardingFormProps) {
@@ -88,10 +88,10 @@ export function OnboardingForm({ onComplete }: OnboardingFormProps) {
           <div className="space-y-4">
             <div className="flex items-center gap-3 text-zinc-700 dark:text-zinc-300">
               <Building2 className="h-5 w-5" />
-              <h2 className="text-lg font-medium">Tipo de instituciones</h2>
+              <h2 className="text-lg font-medium">Institution Types</h2>
             </div>
             <p className="text-sm text-zinc-500 dark:text-zinc-400">
-              Selecciona los tipos de instituciones educativas que te interesan
+              Select the types of educational institutions you want to target
             </p>
             <div className="grid grid-cols-2 gap-3">
               {(
@@ -125,10 +125,10 @@ export function OnboardingForm({ onComplete }: OnboardingFormProps) {
           <div className="space-y-4">
             <div className="flex items-center gap-3 text-zinc-700 dark:text-zinc-300">
               <Users className="h-5 w-5" />
-              <h2 className="text-lg font-medium">Cargos objetivo</h2>
+              <h2 className="text-lg font-medium">Target Positions</h2>
             </div>
             <p className="text-sm text-zinc-500 dark:text-zinc-400">
-              Selecciona los cargos de decisores que buscas
+              Select the decision-maker positions you want to find
             </p>
             <div className="grid grid-cols-1 gap-3">
               {(
@@ -159,10 +159,10 @@ export function OnboardingForm({ onComplete }: OnboardingFormProps) {
           <div className="space-y-4">
             <div className="flex items-center gap-3 text-zinc-700 dark:text-zinc-300">
               <Globe className="h-5 w-5" />
-              <h2 className="text-lg font-medium">Países de operación</h2>
+              <h2 className="text-lg font-medium">Target Countries</h2>
             </div>
             <p className="text-sm text-zinc-500 dark:text-zinc-400">
-              Selecciona los países donde buscas instituciones
+              Select the countries where you want to find institutions
             </p>
             <div className="grid grid-cols-2 gap-2 max-h-64 overflow-y-auto">
               {COUNTRIES.map((country) => (
@@ -191,10 +191,10 @@ export function OnboardingForm({ onComplete }: OnboardingFormProps) {
           <div className="space-y-4">
             <div className="flex items-center gap-3 text-zinc-700 dark:text-zinc-300">
               <Database className="h-5 w-5" />
-              <h2 className="text-lg font-medium">Prioridad de datos</h2>
+              <h2 className="text-lg font-medium">Data Priorities</h2>
             </div>
             <p className="text-sm text-zinc-500 dark:text-zinc-400">
-              Selecciona qué tipos de datos priorizas encontrar
+              Select which types of contact data you prioritize finding
             </p>
             <div className="grid grid-cols-1 gap-3">
               {(
@@ -241,7 +241,7 @@ export function OnboardingForm({ onComplete }: OnboardingFormProps) {
           ))}
         </div>
         <p className="text-xs text-zinc-500 dark:text-zinc-400 text-center">
-          Paso {step} de 4
+          Step {step} of 4
         </p>
       </div>
 
@@ -253,7 +253,7 @@ export function OnboardingForm({ onComplete }: OnboardingFormProps) {
             onClick={() => setStep(step - 1)}
             className="flex-1 rounded-full border border-zinc-300 px-5 py-3 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-600 dark:text-zinc-300 dark:hover:bg-zinc-800"
           >
-            Anterior
+            Back
           </button>
         )}
         <button
@@ -261,7 +261,7 @@ export function OnboardingForm({ onComplete }: OnboardingFormProps) {
           disabled={!canProceed()}
           className="flex-1 flex items-center justify-center gap-2 rounded-full bg-emerald-600 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          {step === 4 ? "Comenzar" : "Siguiente"}
+          {step === 4 ? "Get Started" : "Next"}
           <ArrowRight className="h-4 w-4" />
         </button>
       </div>
