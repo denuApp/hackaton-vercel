@@ -51,6 +51,7 @@ export function OnboardingForm({ onComplete }: OnboardingFormProps) {
     item: T,
     setter: (arr: T[]) => void
   ) => {
+    console.log("[v0] toggleArrayItem called with:", item);
     if (array.includes(item)) {
       setter(array.filter((i) => i !== item));
     } else {
