@@ -6,7 +6,6 @@ import {
   CONFIDENCE_COLORS,
 } from "@/lib/types";
 import {
-  Linkedin,
   Phone,
   Mail,
   ExternalLink,
@@ -14,6 +13,7 @@ import {
   User,
   CheckCircle2,
   AlertCircle,
+  Link2,
 } from "lucide-react";
 
 interface ResultsDisplayProps {
@@ -66,7 +66,7 @@ function DecisionMakerCard({ dm }: { dm: DecisionMaker }) {
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 text-sm text-blue-600 hover:underline dark:text-blue-400"
               >
-                <Linkedin className="h-4 w-4" />
+                <Link2 className="h-4 w-4" />
                 Ver perfil de LinkedIn
               </a>
             )}
