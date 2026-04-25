@@ -1,21 +1,32 @@
 import { start } from "workflow/api";
-import { runOutboundAgent } from "@/workflows/outbound-agent";
+import { runLeadHunterAgent } from "@/workflows/lead-hunter-agent";
 import { NextResponse } from "next/server";
+import type { OnboardingConfig } from "@/lib/types";
 
 export async function POST(request: Request) {
-  const { companyName } = await request.json();
+  const { institutions, config } = (await request.json()) as {
+    institutions: string[];
+    config: OnboardingConfig;
+  };
 
-  if (!companyName || typeof companyName !== "string") {
+  if (!institutions || !Array.isArray(institutions) || institutions.length === 0) {
     return NextResponse.json(
-      { error: "companyName is required" },
-      { status: 400 },
+      { error: "Se requiere al menos una institución" },
+      { status: 400 }
     );
   }
 
-  const run = await start(runOutboundAgent, [companyName]);
+  if (!config || !config.positions || config.positions.length === 0) {
+    return NextResponse.json(
+      { error: "Se requiere configuración válida" },
+      { status: 400 }
+    );
+  }
+
+  const run = await start(runLeadHunterAgent, [institutions, config]);
 
   return NextResponse.json({
-    message: "Outbound agent workflow started",
+    message: "LeadHunter EDU agent started",
     runId: run.id,
   });
 }
